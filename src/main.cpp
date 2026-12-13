@@ -37,6 +37,10 @@ using namespace Qt::Literals::StringLiterals;
 
 int main(int argc, char **argv)
 {
+    // We wan't the cards style even if it can be a bit inconsistent, since it works so much better on mobile
+    // Remove once this line is removed: https://invent.kde.org/plasma/plasma-workspace/-/blob/master/shell/main.cpp?ref_type=heads#L91
+    qputenv("KDE_KIRIGAMI_FORMS_STYLE", "cards");
+
     QApplication app(argc, argv);
     // Default to org.kde.desktop style unless the user forces another style
     if (qEnvironmentVariableIsEmpty("QT_QUICK_CONTROLS_STYLE")) {
